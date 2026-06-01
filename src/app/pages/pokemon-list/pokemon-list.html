@@ -1,0 +1,48 @@
+<h1>Pokédex</h1>
+
+<input
+  type="text"
+  class="search"
+  placeholder="Rechercher un Pokémon…"
+  (input)="onSearch($event)"
+/>
+
+@if (erreurListe(); as msg) {
+  <p class="erreur">{{ msg }}</p>
+} @else if (chargement() && pokemons().length === 0) {
+  <p class="info">⏳ Chargement des Pokémon…</p>
+} @else {
+  <div class="grid">
+    @for (p of affichage(); track p.id) {
+      <a
+        class="card"
+        [routerLink]="['/pokemon', p.name]"
+        [style.border-top-color]="typeColor(p.primaryType)"
+      >
+        <img [src]="p.image" [alt]="p.name" loading="lazy" />
+        <span class="num">#{{ p.id }}</span>
+        <span class="name">{{ p.name }}</span>
+        <span class="type-badge" [style.background]="typeColor(p.primaryType)">
+          {{ p.primaryType }}
+        </span>
+      </a>
+    } @empty {
+      @if (rechercheDebounced().trim()) {
+        <p class="info">Aucun Pokémon ne correspond à « {{ rechercheDebounced() }} »</p>
+      }
+    }
+  </div>
+
+  @if (peutChargerPlus() && !rechercheDebounced().trim()) {
+    <div class="pagination">
+      <button type="button" (click)="chargerPlus()" [disabled]="chargementPlus()">
+        @if (chargementPlus()) {
+          ⏳ Chargement…
+        } @else {
+          Charger 151 de plus
+        }
+      </button>
+      <p class="compteur">{{ pokemons().length }} Pokémon chargés</p>
+    </div>
+  }
+}

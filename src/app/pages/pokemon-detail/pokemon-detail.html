@@ -1,0 +1,69 @@
+<a routerLink="/" class="back">← Retour à la liste</a>
+
+@switch (etat().status) {
+  @case ('ok') {
+    @if (pokemon(); as p) {
+      <div class="detail" [style.--type-color]="typeColor(typePrincipal())">
+        <div class="header-band" [style.background]="typeColor(typePrincipal())">
+          <div class="header">
+            <h1>{{ p.name }} <small>#{{ p.id }}</small></h1>
+            <button class="fav" (click)="favoris.basculer(p.name)">
+              {{ favoris.estFavori(p.name) ? '⭐ Retirer' : '☆ Favori' }}
+            </button>
+          </div>
+        </div>
+
+        <img
+          [src]="p.sprites.other['official-artwork'].front_default"
+          [alt]="p.name"
+          class="artwork"
+        />
+
+        <div class="types">
+          @for (t of p.types; track t.type.name) {
+            <span class="type" [style.background]="typeColor(t.type.name)">
+              {{ t.type.name }}
+            </span>
+          }
+        </div>
+
+        <ul class="infos">
+          <li><strong>Taille :</strong> {{ p.height / 10 }} m</li>
+          <li><strong>Poids :</strong> {{ p.weight / 10 }} kg</li>
+        </ul>
+
+        <h3>Statistiques</h3>
+        <ul class="stats">
+          @for (s of p.stats; track s.stat.name) {
+            <li>
+              <span class="label">{{ s.stat.name }}</span>
+              <span class="bar">
+                <span
+                  class="fill"
+                  [style.width.%]="s.base_stat / 2"
+                  [style.background]="typeColor(typePrincipal())"
+                ></span>
+              </span>
+              <span class="val">{{ s.base_stat }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  }
+  @case ('not-found') {
+    <p class="erreur">
+      Pokémon « {{ name() }} » introuvable. Vérifie l'orthographe ou retourne à la
+      <a routerLink="/">liste</a>.
+    </p>
+  }
+  @case ('error') {
+    <p class="erreur">
+      Une erreur est survenue lors du chargement. Réessaie plus tard ou retourne à la
+      <a routerLink="/">liste</a>.
+    </p>
+  }
+  @default {
+    <p class="info">⏳ Chargement de {{ name() }}…</p>
+  }
+}

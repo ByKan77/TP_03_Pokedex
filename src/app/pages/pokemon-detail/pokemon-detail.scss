@@ -1,0 +1,144 @@
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #ef5350;
+  text-decoration: none;
+}
+
+.detail {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.header-band {
+  padding: 20px 24px;
+  color: white;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h1 {
+      text-transform: capitalize;
+      margin: 0;
+      color: white;
+
+      small {
+        opacity: 0.85;
+      }
+    }
+
+    .fav {
+      border: 1px solid white;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+    }
+  }
+}
+
+.detail > .artwork,
+.detail > .types,
+.detail > .infos,
+.detail > h3,
+.detail > .stats {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.artwork {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  margin-top: 16px;
+}
+
+.types {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+
+  .type {
+    text-transform: capitalize;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: white;
+  }
+}
+
+.infos {
+  list-style: none;
+  padding: 0 24px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.stats {
+  list-style: none;
+  padding: 0 24px 24px;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: left;
+
+  li {
+    display: grid;
+    grid-template-columns: 120px 1fr 40px;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+  }
+
+  .label {
+    text-transform: capitalize;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .bar {
+    background: #eee;
+    border-radius: 6px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  .fill {
+    display: block;
+    height: 100%;
+  }
+
+  .val {
+    text-align: right;
+    font-size: 13px;
+  }
+}
+
+.info,
+.erreur {
+  text-align: center;
+  padding: 32px;
+}
+
+.info {
+  color: #888;
+}
+
+.erreur {
+  color: #c62828;
+
+  a {
+    color: #ef5350;
+  }
+}
